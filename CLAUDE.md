@@ -47,7 +47,7 @@ uv pip install --python .venv/bin/python -r requirements-lock.txt   # 锁定版�
 uv pip install --python .venv/bin/python -e ".[bench,dev,fhe]" --no-deps
 ```
 
-依赖清单：`platform/pyproject.toml`（extras：`bench` 横评工具、`fhe` 密文档、`dev` 测试），`platform/requirements-lock.txt`（`uv pip compile --universal` 生成，改依赖后重新生成），`web/` 与 `app/` 的 `package-lock.json`。
+依赖清单：`platform/pyproject.toml`（extras：`bench` 横评工具、`fhe` 密文档、`dev` 测试），`platform/requirements-lock.txt`（`uv pip compile --universal` 生成，改依赖后重新生成；CI 和 Dockerfile 都按它安装。能力卡的代码哈希含依赖版本，所以横评工具的依赖要锁在做卡时的版本，例如 pypdf 锁在 6.21.2；重新生成锁文件后要先确认这些版本没变，变了就得重跑对应的卡），`web/` 与 `app/` 的 `package-lock.json`。
 
 ### Windows 注意事项（RTX 4090 台式机）
 

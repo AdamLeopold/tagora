@@ -180,7 +180,7 @@ pymupdf4llm==2.0
     # via
     #   tagora (pyproject.toml)
     #   pymupdf
-pypdf==6.21.4
+pypdf==6.21.2
     # via tagora (pyproject.toml)
 pypdfium2==5.14.0
     # via pdfplumber
